@@ -20,24 +20,51 @@
   }
   function digits(n) { return String(Math.max(0, Math.floor(n))).padStart(5, '0'); }
 
+  let resizeTimer = 0;
   function resize() {
     const dpr = Math.min(2.5, window.devicePixelRatio || 1);
-    canvas.width = Math.round(C.WIDTH * dpr);
-    canvas.height = Math.round(C.HEIGHT * dpr);
+    const bw = Math.round(C.WIDTH * dpr);
+    const bh = Math.round(C.HEIGHT * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const vp = document.getElementById('viewport');
     if (!vp) return;
-    const aw = vp.clientWidth || C.WIDTH, ah = vp.clientHeight || C.HEIGHT;
+    const aw = Math.max(1, vp.clientWidth || window.innerWidth || C.WIDTH);
+    const ah = Math.max(1, vp.clientHeight || window.innerHeight || C.HEIGHT);
     const aspect = C.WIDTH / C.HEIGHT;
     let w, h;
-    if (document.fullscreenElement || document.documentElement.classList.contains('css-fullscreen')) {
-      if (aw / ah > aspect) { w = aw; h = w / aspect; } else { h = ah; w = h * aspect; }
-    } else if (aw / ah > aspect) { h = ah; w = h * aspect; } else { w = aw; h = w / aspect; }
-    canvas.style.width = Math.round(w) + 'px';
-    canvas.style.height = Math.round(h) + 'px';
+    if (aw / ah > aspect) {
+      h = ah;
+      w = h * aspect;
+    } else {
+      w = aw;
+      h = w / aspect;
+    }
+    w = Math.max(1, Math.floor(w));
+    h = Math.max(1, Math.floor(h));
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    canvas.style.maxWidth = '100%';
+    canvas.style.maxHeight = '100%';
+  }
+  function scheduleResize() {
+    if (resizeTimer) cancelAnimationFrame(resizeTimer);
+    resizeTimer = requestAnimationFrame(() => {
+      resizeTimer = 0;
+      resize();
+      setTimeout(resize, 80);
+      setTimeout(resize, 250);
+    });
   }
   resize();
-  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('resize', scheduleResize, { passive: true });
+  window.addEventListener('orientationchange', scheduleResize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleResize, { passive: true });
+  }
   function message(t) { const el = $('status'); if (el) el.textContent = t; }
 
   function drawBlade(b, wall) {
@@ -204,7 +231,7 @@
     ctx.moveTo(p.x, p.y + 22);
     ctx.lineTo(p.x - 12, p.y + 30);
     ctx.moveTo(p.x, p.y + 22);
-    ctx.lineTo(p.x + 12, p.y + 30);
+    ctx.lineTo(p.x + 14, p.y + 30);
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(p.x, p.y + 36);
@@ -296,7 +323,7 @@
       else el.classList.add('css-fullscreen');
       try { screen.orientation?.lock?.('landscape'); } catch (_) {}
     }
-    setTimeout(resize, 120);
+    scheduleResize();
   }
 
   $('jump')?.addEventListener('click', doJump);
@@ -318,6 +345,7 @@
   window.addEventListener('keyup', (e) => {
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W') doRelease();
   });
-  document.addEventListener('fullscreenchange', resize);
+  document.addEventListener('fullscreenchange', scheduleResize);
+  document.addEventListener('webkitfullscreenchange', scheduleResize);
   requestAnimationFrame(frame);
 })();
