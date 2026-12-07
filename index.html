@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="YUGATNEO MATRIX RUNNER: ROOFS — бег по крышам, портал в плоскость стены.">
-<title>YUGATNEO · RUNNER ROOFS</title>
+<meta name="description" content="YUGATNEO RAZOR RUNNER — бег по лезвию бритвы, прыжки с лезвия на лезвие.">
+<title>YUGATNEO · RAZOR RUNNER</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <style>
-:root{color-scheme:dark;--ink:#fff;--muted:#9aa3a0;--line:#3a3f3d;--green:#92ffad}
+:root{color-scheme:dark;--ink:#fff;--muted:#9aa3a0;--line:#3a3f3d;--green:#92ffad;--steel:#c8d0d8}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:100%}
 button{font:inherit;cursor:pointer;color:var(--ink);background:#101010;border:1px solid #666;border-radius:10px;min-height:48px;padding:8px 12px;font-weight:750}
 button.primary{background:#fff;color:#000;border-color:#fff}
-button:hover{border-color:var(--green)}
+button:hover{border-color:var(--steel)}
 .shell{max-width:1100px;margin:0 auto;padding:14px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.1em}
@@ -25,7 +25,7 @@ h1{font-size:clamp(1.6rem,4vw,2.8rem);margin:14px 0 6px;letter-spacing:-.04em}
 .hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #333;border-bottom:0;border-radius:12px 12px 0 0;padding:10px 14px;background:#080808}
 .hud span{color:var(--muted);font-size:.75rem}
 .hud strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
-#power{color:var(--green)}
+#power{color:var(--steel)}
 .viewport{position:relative;border:1px solid #444;background:#000;aspect-ratio:2/1;overflow:hidden;display:flex;align-items:center;justify-content:center}
 canvas{display:block;background:#000;touch-action:manipulation;max-width:100%;max-height:100%}
 .center-prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0005,#0009);pointer-events:none}
@@ -54,24 +54,24 @@ html:fullscreen .viewport,html.css-fullscreen .viewport{flex:1;min-height:0;aspe
 <body>
 <main class="shell">
 <header>
-  <div class="brand">YUGATNEO <span>/ ROOFS</span></div>
+  <div class="brand">YUGATNEO <span>/ RAZOR</span></div>
   <a class="back" href="https://yugatn.github.io/YUGATNEO_GAME/runner/">← Classic Runner</a>
   <button type="button" id="fullscreenTop" class="primary">⛶ ЭКРАН</button>
 </header>
-<h1>MATRIX RUNNER · ROOFS</h1>
-<p class="lead">Прыгай по крышам разной высоты. Удерживай прыжок дольше — выше. Портал → стена с леджами, комбо приземлений, near-miss и stomp дронов.</p>
+<h1>RAZOR RUNNER</h1>
+<p class="lead">Беги по лезвию бритвы. Прыгай с одного острия на другое. Ошибка — падение в пустоту. Портал открывает другое измерение: лезвия на стене.</p>
 <section aria-label="Игровое поле">
   <div class="hud">
     <div><span>ОЧКИ </span><strong id="score">00000</strong></div>
     <div><span>РЕКОРД </span><strong id="best">00000</strong></div>
-    <div><span>РЕЖИМ </span><strong id="power">КРЫШИ</strong></div>
+    <div><span>РЕЖИМ </span><strong id="power">ЛЕЗВИЕ</strong></div>
   </div>
   <div class="viewport" id="viewport">
-    <canvas id="game" width="960" height="480" tabindex="0" role="img" aria-label="Бег по крышам"></canvas>
+    <canvas id="game" width="960" height="480" tabindex="0" role="img" aria-label="Бег по лезвию"></canvas>
     <div class="center-prompt" id="prompt">
       <div class="prompt-box">
-        <h2 id="prompt-title">КРЫШИ ГОРОДА</h2>
-        <p id="prompt-detail">Прыгай по крышам. Портал открывает бег по стене.</p>
+        <h2 id="prompt-title">ЛЕЗВИЕ БРИТВЫ</h2>
+        <p id="prompt-detail">Прыгай с лезвия на лезвие. Одно касание — и ты падаешь.</p>
       </div>
     </div>
   </div>
@@ -84,10 +84,10 @@ html:fullscreen .viewport,html.css-fullscreen .viewport{flex:1;min-height:0;aspe
   <p id="status" class="status" role="status">Готов. ↑ / пробел / касание — прыжок · F — полный экран.</p>
 </section>
 <div class="notes">
-  <div class="note"><strong>КРЫШИ</strong><div>Coyote-time и буфер прыжка. Переменная высота. Комбо за серии приземлений. Near-miss бонусы. Движущиеся препятствия. Дроны можно топтать в бусте.</div></div>
-  <div class="note wall"><strong>ПОРТАЛ → СТЕНА</strong><div>Поворот 90°. Вертикальные леджи, матричный код, двойной прыжок ~9.5 с. Затем возврат на крыши.</div></div>
+  <div class="note"><strong>ЛЕЗВИЯ</strong><div>Узкие острия вместо крыш. Точный прыжок, coyote-time, переменная высота. Шипы, осколки, проволока на кромке. Комбо и near-miss.</div></div>
+  <div class="note wall"><strong>ПОРТАЛ → СТЕНА</strong><div>Мир на 90°. Вертикальные лезвия, матричный код, двойной прыжок ~9.5 с. Затем снова кромка.</div></div>
 </div>
-<footer>Копия classic runner · YUGATNEO · <a href="https://yugatn.github.io/YUGATNEO_GAME/runner/">оригинал</a> · рекорд только на устройстве</footer>
+<footer>Эволюция Matrix Runner · YUGATNEO · <a href="https://yugatn.github.io/YUGATNEO_GAME/runner/">оригинал</a> · рекорд на устройстве</footer>
 </main>
 <script src="./engine.js"></script>
 <script src="./game.js"></script>
