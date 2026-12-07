@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="YUGATNEO MATRIX RUNNER: ROOFS — бег по крышам, портал в плоскость стены.">
+<title>YUGATNEO · RUNNER ROOFS</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--ink:#fff;--muted:#9aa3a0;--line:#3a3f3d;--green:#92ffad}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:100%}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#101010;border:1px solid #666;border-radius:10px;min-height:48px;padding:8px 12px;font-weight:750}
+button.primary{background:#fff;color:#000;border-color:#fff}
+button:hover{border-color:var(--green)}
+.shell{max-width:1100px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.1em}
+.brand span{color:var(--muted);font-weight:400}
+a.back{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);font-size:.85rem}
+h1{font-size:clamp(1.6rem,4vw,2.8rem);margin:14px 0 6px;letter-spacing:-.04em}
+.lead{color:var(--muted);max-width:720px;margin:0 0 14px}
+.hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #333;border-bottom:0;border-radius:12px 12px 0 0;padding:10px 14px;background:#080808}
+.hud span{color:var(--muted);font-size:.75rem}
+.hud strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+#power{color:var(--green)}
+.viewport{position:relative;border:1px solid #444;background:#000;aspect-ratio:2/1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+canvas{display:block;background:#000;touch-action:manipulation;max-width:100%;max-height:100%}
+.center-prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0005,#0009);pointer-events:none}
+.center-prompt[hidden]{display:none}
+.prompt-box{border:1px solid #aaa;background:#050505ee;padding:16px 20px;max-width:400px;text-align:center}
+.prompt-box h2{margin:0 0 6px;font-size:1.2rem}
+.prompt-box p{margin:0;color:#ddd;font-size:.85rem}
+.actions{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;padding:12px 0}
+.status{color:var(--muted);font-size:.82rem;min-height:22px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.note{border:1px solid var(--line);border-radius:10px;padding:12px;background:#080808;color:var(--muted);font-size:.82rem}
+.note strong{color:#fff}
+.note.wall{border-color:#3d7a55}
+footer{font-size:.72rem;color:#777;margin-top:16px}
+footer a{color:#b7cfc2}
+html:fullscreen,html.css-fullscreen{background:#000}
+html:fullscreen body,html.css-fullscreen body{height:100dvh;overflow:hidden}
+html:fullscreen .shell,html.css-fullscreen .shell{max-width:none;height:100dvh;display:flex;flex-direction:column;padding:8px;margin:0}
+html:fullscreen header,html:fullscreen h1,html:fullscreen .lead,html:fullscreen .notes,html:fullscreen footer,
+html.css-fullscreen header,html.css-fullscreen h1,html.css-fullscreen .lead,html.css-fullscreen .notes,html.css-fullscreen footer{display:none}
+html:fullscreen section,html.css-fullscreen section{flex:1;min-height:0;display:flex;flex-direction:column}
+html:fullscreen .viewport,html.css-fullscreen .viewport{flex:1;min-height:0;aspect-ratio:auto}
+@media(max-width:600px){.actions{grid-template-columns:1fr 1fr}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div class="brand">YUGATNEO <span>/ ROOFS</span></div>
+  <a class="back" href="https://yugatn.github.io/YUGATNEO_GAME/runner/">← Classic Runner</a>
+  <button type="button" id="fullscreenTop" class="primary">⛶ ЭКРАН</button>
+</header>
+<h1>MATRIX RUNNER · ROOFS</h1>
+<p class="lead">Беги по крышам ночного города. Прыгай через вентиляцию, антенны и проёмы. Войди в портал — и на 9 секунд мир повернётся: бег по плоскости стены другого измерения.</p>
+<section aria-label="Игровое поле">
+  <div class="hud">
+    <div><span>ОЧКИ </span><strong id="score">00000</strong></div>
+    <div><span>РЕКОРД </span><strong id="best">00000</strong></div>
+    <div><span>РЕЖИМ </span><strong id="power">КРЫШИ</strong></div>
+  </div>
+  <div class="viewport" id="viewport">
+    <canvas id="game" width="960" height="480" tabindex="0" role="img" aria-label="Бег по крышам"></canvas>
+    <div class="center-prompt" id="prompt">
+      <div class="prompt-box">
+        <h2 id="prompt-title">КРЫШИ ГОРОДА</h2>
+        <p id="prompt-detail">Прыгай по крышам. Портал открывает бег по стене.</p>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="primary" id="jump">↑ ПРЫЖОК</button>
+    <button type="button" id="pause">Ⅱ ПАУЗА</button>
+    <button type="button" id="restart">↻ ЗАНОВО</button>
+    <button type="button" id="fullscreen">⛶ ЭКРАН</button>
+  </div>
+  <p id="status" class="status" role="status">Готов. ↑ / пробел / касание — прыжок · F — полный экран.</p>
+</section>
+<div class="notes">
+  <div class="note"><strong>КРЫШИ</strong><div>Разные уровни зданий, проёмы между ними — падение. Препятствия: вентиляция, антенны, трубы, ящики, солнечные панели. Дроны в воздухе.</div></div>
+  <div class="note wall"><strong>ПОРТАЛ → СТЕНА</strong><div>Мир поворачивается на 90°. Плоскость стены, матричный код, высокий и двойной прыжок ~9 с. Затем снова крыши.</div></div>
+</div>
+<footer>Копия classic runner · YUGATNEO · <a href="https://yugatn.github.io/YUGATNEO_GAME/runner/">оригинал</a> · рекорд только на устройстве</footer>
+</main>
+<script src="./engine.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

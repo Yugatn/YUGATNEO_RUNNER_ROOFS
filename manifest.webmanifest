@@ -1,0 +1,12 @@
+{
+  "name": "YUGATNEO MATRIX RUNNER ROOFS",
+  "short_name": "ROOFS",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ru",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
